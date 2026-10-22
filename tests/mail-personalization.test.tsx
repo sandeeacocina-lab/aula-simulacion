@@ -10,7 +10,7 @@ vi.mock('../lib/company-client',()=>({
  companyStorageKey:(key:string)=>key,companyUrl:(url:string)=>'#'+url,shouldRefresh:()=>false,
  companyFetch:vi.fn(async(_url:string,init?:RequestInit)=>Response.json(init?.method==='POST'?{message:{id:'saved'}}:{messages:[],total:0,counts:{inbox:0,sent:0,drafts:0,archive:0,trash:0},unread:0,page:0,pageSize:40})),
 }));
-beforeEach(()=>{vi.clearAllMocks();window.matchMedia=vi.fn().mockReturnValue({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()});});
+beforeEach(()=>{vi.clearAllMocks();HTMLElement.prototype.scrollTo=vi.fn();window.matchMedia=vi.fn().mockReturnValue({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()});});
 afterEach(cleanup);
 it('ofrece plantillas de vinos y quesos y mantiene genéricas las empresas nuevas',()=>{
  expect(mailScenarios('decasarre').map(s=>s.subject+' '+s.body).join(' ')).toContain('vinos y quesos');

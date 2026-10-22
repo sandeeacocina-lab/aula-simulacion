@@ -1,8 +1,8 @@
 import {useState,type CSSProperties,type FormEvent} from 'react';
-import {Building2,FolderOpen,Mail,Settings2,ShieldCheck,Wallet,Plus} from 'lucide-react';
+import {Building2,FolderOpen,Mail,Settings2,ShieldCheck,Wallet,Plus,Phone,Calculator} from 'lucide-react';
 import {clientCompany,companyUrl} from '@/lib/company-client';
 import {DEFAULT_PROFILE,type Profile} from '@/lib/local/profile';
-import {createWorkspace,listWorkspaces,selectWorkspace} from '@/lib/local/workspaces';
+import {createWorkspace,listWorkspaces,selectWorkspace,getWorkspaceId} from '@/lib/local/workspaces';
 import {Button} from '@/components/ui/button';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 
@@ -60,6 +60,8 @@ const services=[
 export function CompanyHome(){const company=clientCompany(),[details,setDetails]=useState(false);return <div className="aula company-office" style={{'--company-accent':company.accent} as CSSProperties}><AulaHeader/><main id="contenido" className="aula-main">
  <section className="workspace-office-intro"><div><p className="aula-eyebrow">{company.shortName} · OFICINA VIRTUAL</p><h1>Central de servicios</h1><p>Los trámites y las decisiones de tu empresa, en un mismo lugar.</p></div><Button variant="outline" aria-expanded={details} aria-controls="workspace-company-data" onClick={()=>setDetails(!details)}>{details?'Ocultar datos de la empresa':'Datos de la empresa'}</Button></section>
  {details&&<section id="workspace-company-data" className="workspace-company-data" aria-label="Datos de la empresa"><dl><div><dt>Razón social</dt><dd>{company.legalName}</dd></div><div><dt>NIF</dt><dd>{company.nif}</dd></div><div><dt>CCC</dt><dd>{company.ccc}</dd></div><div><dt>Correo</dt><dd>{company.mailbox}</dd></div></dl><Button variant="outline" asChild><a href={companyUrl('/practicas')}>Configurar empresa</a></Button></section>}
+ <section className="aula-practice-info factuconta-access" aria-label="FactuConta"><div><Calculator size={27}/><div><h2>FactuConta</h2><p>El programa de facturación y contabilidad de tu empresa simulada.</p></div></div><Button variant="outline" asChild><a href="https://aula-gestion.sandeea.chatgpt.site/" target="_blank" rel="noopener noreferrer">Abrir FactuConta</a></Button></section>
+ {getWorkspaceId()==='arrea'&&<section className="aula-practice-info centralita-access" aria-label="Centralita ARREA"><div><Phone size={27}/><div><h2>Centralita ARREA</h2><p>Gestiona llamadas entrantes y salientes, esperas y transferencias.</p></div></div><Button variant="outline" asChild><a href="https://centralita-lab.sandeea.chatgpt.site" target="_blank" rel="noopener noreferrer">Abrir centralita</a></Button></section>}
  <div className="aula-section-title"><h2>Oficinas y servicios</h2><span><ShieldCheck size={16}/>Simulación educativa</span></div>
  <section className="aula-services" aria-label="Servicios disponibles">{services.map(service=><article className={'aula-service '+service.id} key={service.id}><div className="aula-service-image">{service.image}</div><div className="aula-service-content"><span className="aula-service-kind">{service.kind}</span><h3>{service.title}</h3><p>{service.description}</p><Button variant="outline" asChild><a href={companyUrl(service.path)} aria-label={service.action+' · '+service.title}>{service.action}</a></Button></div></article>)}</section>
  <section className="aula-practice-info"><div><FolderOpen size={27}/><div><h2>Tu práctica, a tu ritmo.</h2><p>Los servicios son independientes: los trámites no generan movimientos bancarios. Descarga una copia para conservar tu trabajo o continuar en otro equipo.</p></div></div><Button variant="outline" asChild><a href={companyUrl('/practicas')}>Gestionar mi práctica</a></Button></section>

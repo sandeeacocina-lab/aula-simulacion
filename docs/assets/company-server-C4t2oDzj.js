@@ -1,0 +1,1 @@
+import{st as e}from"./index-DO-wz6QE.js";var t=()=>`demo`,n=e;export{n,t};

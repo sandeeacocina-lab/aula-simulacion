@@ -58,3 +58,19 @@
 .mail-download-menu [data-slot=dropdown-menu-item]{padding:12px;gap:12px;align-items:flex-start;cursor:pointer}
 .mail-download-menu [data-slot=dropdown-menu-item][data-highlighted]{background:#f7edf2;color:#8a0038}
 .mail-download-menu strong{display:block;font-size:14px;font-weight:600}.mail-download-menu small{display:block;font-size:12px;line-height:1.5;margin-top:4px;color:#715b4d}.mail-download-menu svg{margin-top:2px;flex-shrink:0}
+
+/* Keep the inbox and reading pane independently scrollable on desktop. */
+@media (min-width: 851px) {
+  .mail-app { height: 100dvh; min-height: 0; overflow: hidden; }
+  .mail-header, .mail-notice, .mail-footer,
+  .mail-toolbar, .mail-main > .mail-error, .mail-feedback { flex-shrink: 0; }
+  .mail-layout[data-slot=sidebar-wrapper] { flex: 1; min-height: 0; overflow: hidden; }
+  .mail-sidebar[data-slot=sidebar], .mail-main { min-height: 0; overflow: hidden; }
+  .mail-sidebar [data-slot=sidebar-content] { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+  .mail-sidebar [data-slot=sidebar-content] > * { flex-shrink: 0; }
+  .mail-panes { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .mail-list, .mail-reading { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; }
+  .mail-reading > * { flex-shrink: 0; }
+  .mail-message-actions { position: sticky; top: 0; z-index: 1; background: #fdfcfb; }
+}
+.mail-list:focus-visible, .mail-reading:focus-visible { outline: 2px solid var(--mail-accent, #d40057); outline-offset: -2px; }
