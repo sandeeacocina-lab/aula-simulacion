@@ -1,0 +1,35 @@
+name: Preparar portada de herramientas
+on:
+  push:
+    branches: [codex/portada-herramientas-20261201]
+    paths:
+      - components/home.tsx
+      - components/learning-tools.css
+      - .github/workflows/compile-learning-tools.yml
+permissions:
+  contents: write
+concurrency:
+  group: preparar-portada-herramientas
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Guardar archivos publicados en la rama de preparacion
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Compila la portada con herramientas y practicas guiadas"
+            git push origin HEAD:codex/portada-herramientas-20261201
+          fi
