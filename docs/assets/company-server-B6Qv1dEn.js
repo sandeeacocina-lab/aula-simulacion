@@ -1,0 +1,1 @@
+import{st as e}from"./index-DgRnwBCj.js";var t=()=>`demo`,n=e;export{n,t};
